@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio · Minecraft Developer</title>
+<meta name="description" content="Portafolio de desarrollo para Minecraft: configuración de servidores, plugins y mods.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-2: #111111;
+    --card: #151515;
+    --line: #262626;
+    --line-2: #333333;
+    --text: #f5f5f5;
+    --muted: #a3a3a3;
+    --dim: #6b6b6b;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Fondo de cuadrícula tipo bloques */
+  .grid-bg {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(var(--bg-2) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-2) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
+  }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,10,10,.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: var(--mono); font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .logo .block { width: 18px; height: 18px; background: var(--text); box-shadow: inset -4px -4px 0 #9a9a9a; }
+  nav ul { display: flex; gap: 28px; list-style: none; font-size: 14px; color: var(--muted); }
+  nav ul a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 120px 0 96px; }
+  .tag-line { font-family: var(--mono); font-size: 13px; color: var(--dim); margin-bottom: 20px; }
+  .tag-line .dot { display: inline-block; width: 8px; height: 8px; background: #d4d4d4; margin-right: 8px; animation: blink 1.6s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  h1 { font-size: clamp(40px, 7vw, 72px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; }
+  h1 .soft { color: var(--dim); }
+  .hero p { max-width: 560px; margin-top: 24px; font-size: 18px; color: var(--muted); }
+  .cta { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono); font-size: 14px; font-weight: 600;
+    padding: 12px 22px; border: 1px solid var(--text);
+    transition: transform .15s, background .15s, color .15s;
+  }
+  .btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--line-2); }
+  .btn.primary { background: var(--text); color: var(--bg); }
+  .btn.ghost { color: var(--text); border-color: var(--line-2); }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 56px; }
+  .chip {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    border: 1px solid var(--line); padding: 6px 12px; background: var(--bg-2);
+  }
+
+  /* Secciones */
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 40px; }
+  .section-head .num { font-family: var(--mono); color: var(--dim); font-size: 14px; }
+  h2 { font-size: 32px; letter-spacing: -0.02em; }
+
+  /* Servicios */
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .service { background: var(--bg); padding: 32px; }
+  .service .icon { font-family: var(--mono); font-size: 13px; color: var(--dim); margin-bottom: 18px; }
+  .service h3 { font-size: 20px; margin-bottom: 10px; }
+  .service p { color: var(--muted); font-size: 15px; }
+  .service ul { margin-top: 16px; list-style: none; font-size: 14px; color: var(--muted); }
+  .service li { padding: 4px 0; }
+  .service li::before { content: "▪ "; color: var(--dim); }
+
+  /* Proyectos */
+  .filters { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+  .filter {
+    font-family: var(--mono); font-size: 13px; cursor: pointer;
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--line); padding: 8px 14px;
+  }
+  .filter.active, .filter:hover { color: var(--bg); background: var(--text); border-color: var(--text); }
+  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .project {
+    background: var(--card); border: 1px solid var(--line);
+    display: flex; flex-direction: column;
+    transition: border-color .2s, transform .2s;
+  }
+  .project:hover { border-color: #555; transform: translateY(-3px); }
+  .project .thumb {
+    aspect-ratio: 16/9; background: var(--bg-2);
+    border-bottom: 1px solid var(--line);
+    display: grid; place-items: center;
+    font-family: var(--mono); color: var(--dim); font-size: 13px;
+    overflow: hidden;
+  }
+  .project .thumb svg { width: 100%; height: 100%; display: block; }
+  .project .thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.2); }
+  .project .body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+  .project .type { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); }
+  .project h3 { font-size: 19px; margin: 6px 0 8px; }
+  .project p { color: var(--muted); font-size: 14px; flex: 1; }
+  .project .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .project .tags span { font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line-2); padding: 3px 8px; }
+  .project .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .project .links { display: flex; gap: 14px; }
+  .project .links a { color: var(--text); }
+  .project .links a:hover { text-decoration: underline; }
+
+  /* Contacto */
+  .contact-box { border: 1px solid var(--line); background: var(--card); padding: 48px; text-align: center; }
+  .contact-box p { color: var(--muted); max-width: 480px; margin: 12px auto 32px; }
+  .contacts { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  footer { padding: 32px 0; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .hero { padding: 80px 0 64px; }
+    .contact-box { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- ============================================================
+     EDITÁ TUS DATOS ACÁ ABAJO (en el bloque <script> al final)
+     ============================================================ -->
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><span class="block"></span><span id="nav-name">Benjaaaa2103</span></a>
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag-line"><span class="dot"></span><span id="status">Disponible para proyectos</span></div>
+    <h1><span id="hero-name">Benjaaaa2103</span><br><span class="soft">Minecraft Developer.</span></h1>
+    <p id="hero-bio">Configuro servidores y desarrollo plugins y mods a medida en Java. Paper, NeoForge y todo lo que tu red necesite para funcionar bien.</p>
+    <div class="cta">
+      <a href="#proyectos" class="btn primary">Ver proyectos</a>
+      <a href="#contacto" class="btn ghost">Contactarme</a>
+    </div>
+    <div class="stack" id="stack"></div>
+  </div>
+</header>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="section-head"><span class="num">01</span><h2>Servicios</h2></div>
+    <div class="services">
+      <div class="service">
+        <div class="icon">[ servidor ]</div>
+        <h3>Configuración de servidores</h3>
+        <p>Instalación y puesta a punto de servidores y redes, listos para jugar.</p>
+        <ul>
+          <li>Setup de Paper y proxies</li>
+          <li>Permisos, rangos y economía</li>
+          <li>Optimización y rendimiento</li>
+        </ul>
+      </div>
+      <div class="service">
+        <div class="icon">[ plugins ]</div>
+        <h3>Plugins a medida</h3>
+        <p>Plugins en Java para Paper, hechos desde cero según lo que necesites.</p>
+        <ul>
+          <li>Minijuegos y mecánicas propias</li>
+          <li>Sistemas, comandos y GUIs</li>
+          <li>Integración con bases de datos</li>
+        </ul>
+      </div>
+      <div class="service">
+        <div class="icon">[ mods ]</div>
+        <h3>Mods</h3>
+        <p>Mods para NeoForge, desde contenido nuevo hasta herramientas para modpacks.</p>
+        <ul>
+          <li>Bloques, ítems y entidades</li>
+          <li>Mecánicas y sistemas</li>
+          <li>Compatibilidad con modpacks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>Proyectos</h2></div>
+    <div class="filters" id="filters"></div>
+    <div class="projects" id="projects"></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="section-head"><span class="num">03</span><h2>Contacto</h2></div>
+    <div class="contact-box">
+      <h2>¿Tenés un proyecto?</h2>
+      <p>Escribime y lo charlamos. Respondo más rápido por Discord.</p>
+      <div class="contacts" id="contacts"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <span id="footer-name">Benjaaaa2103</span></span>
+    <span>No afiliado con Mojang ni Microsoft.</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   TUS DATOS — cambiá todo lo que está entre comillas
+   ============================================================ */
+const DATOS = {
+  nombre: "Benjaaaa2103",
+  estado: "Disponible para proyectos",
+  bio: "Configuro servidores y desarrollo plugins y mods a medida en Java. Paper, NeoForge y todo lo que tu red necesite para funcionar bien.",
+
+  tecnologias: ["Java", "Paper", "NeoForge", "Gradle", "MySQL", "Velocity"],
+
+  // Para agregar un proyecto, copiá un bloque { ... } y cambiá los datos.
+  // tipo: "Plugin", "Mod" o "Servidor"
+  // imagen: link a una captura (o dejalo vacío "")
+  // links: dejá vacío "" el que no tengas
+  proyectos: [
+    {
+      nombre: "NoFilesMenu",
+      tipo: "Plugin",
+      descripcion: "Creá y editá menús mucho más fácil, sin entrar al panel de tu host: todo 100% dentro de Minecraft. Compatible con cualquier plugin que tenga menús editables, y también te permite crear los tuyos.",
+      tags: ["Java", "Paper", "GUI"],
+      descargas: "",
+      imagen: "icono:nofilesmenu",
+      github: "",
+      descarga: ""
+    },
+    {
+      nombre: "GeneradorChunk",
+      tipo: "Plugin",
+      descripcion: "Un NPC que mantiene cargado un chunk para que tu granja siga funcionando sin que el jugador esté conectado. Pensado solo para granjas, para no generar lag.",
+      tags: ["Java", "Paper", "NPC"],
+      descargas: "",
+      imagen: "icono:generadorchunk",
+      github: "",
+      descarga: ""
+    }
+  ],
+
+  // Dejá vacío "" el que no uses
+  contacto: {
+    discord: "Benjaaaa2103",
+    email: "broncatti@hotmail.com",
+    github: "",
+    twitter: ""
+  }
+};
+
+/* ============================================================
+   No hace falta tocar nada de acá para abajo
+   ============================================================ */
+// Imágenes de los proyectos (dibujadas en SVG, en blanco/negro/gris)
+const ICONOS = {
+  nofilesmenu: `
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NoFilesMenu">
+  <defs>
+    <pattern id="g1" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1c1c1c" stroke-width="1"/></pattern>
+    <radialGradient id="r1" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#0d0d0d"/></radialGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#r1)"/>
+  <rect width="320" height="180" fill="url(#g1)"/>
+  <rect x="118" y="44" width="72" height="100" rx="6" fill="#3d3d3d"/>
+  <path d="M136 30h52l18 18v88a4 4 0 0 1-4 4h-66a4 4 0 0 1-4-4V34a4 4 0 0 1 4-4z" fill="#ededed"/>
+  <path d="M188 30v18h18z" fill="#bdbdbd"/>
+  <g stroke="#8c8c8c" stroke-width="4" stroke-linecap="round">
+    <line x1="146" y1="62" x2="194" y2="62"/><line x1="146" y1="78" x2="194" y2="78"/>
+    <line x1="146" y1="94" x2="194" y2="94"/><line x1="146" y1="110" x2="194" y2="110"/>
+    <line x1="146" y1="126" x2="180" y2="126"/>
+  </g>
+  <g stroke-linecap="round">
+    <path d="M122 40L218 136M218 40L122 136" stroke="#f5f5f5" stroke-width="26"/>
+    <path d="M122 40L218 136M218 40L122 136" stroke="#0a0a0a" stroke-width="16"/>
+  </g>
+  <text x="300" y="168" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b6b6b">sin archivos · 100% in-game</text>
+</svg>`,
+  generadorchunk: `
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GeneradorChunk">
+  <defs>
+    <pattern id="g2" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1c1c1c" stroke-width="1"/></pattern>
+    <radialGradient id="r2" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#0d0d0d"/></radialGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#r2)"/>
+  <rect width="320" height="180" fill="url(#g2)"/>
+  <ellipse cx="160" cy="65" rx="105" ry="52" fill="none" stroke="#5a5a5a" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <!-- caras laterales -->
+  <polygon points="90,65 160,100 160,160 90,125" fill="#2e2e2e"/>
+  <polygon points="160,100 230,65 230,125 160,160" fill="#1f1f1f"/>
+  <!-- capa de pasto -->
+  <polygon points="90,65 160,100 160,111 90,76" fill="#9e9e9e"/>
+  <polygon points="160,100 230,65 230,76 160,111" fill="#7a7a7a"/>
+  <!-- minerales -->
+  <g fill="#5c5c5c">
+    <polygon points="104,92 112,96 112,104 104,100"/><polygon points="132,118 140,122 140,130 132,126"/>
+    <polygon points="120,100 126,103 126,109 120,106" fill="#d4d4d4"/>
+  </g>
+  <g fill="#3d3d3d">
+    <polygon points="190,112 198,108 198,116 190,120"/><polygon points="212,96 220,92 220,100 212,104"/>
+    <polygon points="176,134 182,131 182,137 176,140" fill="#cfcfcf"/>
+  </g>
+  <!-- cara superior con grilla de chunk -->
+  <polygon points="160,30 230,65 160,100 90,65" fill="#d9d9d9"/>
+  <g stroke="#b0b0b0" stroke-width="1">
+    <line x1="142.5" y1="38.75" x2="212.5" y2="73.75"/><line x1="125" y1="47.5" x2="195" y2="82.5"/><line x1="107.5" y1="56.25" x2="177.5" y2="91.25"/>
+    <line x1="177.5" y1="38.75" x2="107.5" y2="73.75"/><line x1="195" y1="47.5" x2="125" y2="82.5"/><line x1="212.5" y1="56.25" x2="142.5" y2="91.25"/>
+  </g>
+  <polygon points="160,30 230,65 160,100 90,65" fill="none" stroke="#f5f5f5" stroke-width="1.5"/>
+  <!-- NPC -->
+  <ellipse cx="160" cy="66" rx="12" ry="5" fill="#000" opacity=".25"/>
+  <rect x="154" y="50" width="5" height="15" fill="#3a3a3a"/><rect x="161" y="50" width="5" height="15" fill="#2a2a2a"/>
+  <rect x="152" y="34" width="16" height="17" fill="#f5f5f5"/>
+  <rect x="148" y="35" width="4" height="13" fill="#cfcfcf"/><rect x="168" y="35" width="4" height="13" fill="#cfcfcf"/>
+  <rect x="153" y="20" width="14" height="14" fill="#e0e0e0"/>
+  <rect x="156" y="25" width="3" height="3" fill="#0a0a0a"/><rect x="161" y="25" width="3" height="3" fill="#0a0a0a"/>
+  <text x="160" y="13" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a3a3a3">[NPC]</text>
+  <text x="300" y="168" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b6b6b">chunk 16×16 · siempre cargado</text>
+</svg>`
+};
+const thumb = p => {
+  if (p.imagen && p.imagen.startsWith("icono:")) return ICONOS[p.imagen.slice(6)] || "";
+  if (p.imagen) return `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">`;
+  return `[ ${esc(p.tipo.toLowerCase())} ]`;
+};
+const $ = id => document.getElementById(id);
+["nav-name", "hero-name", "footer-name"].forEach(id => $(id).textContent = DATOS.nombre);
+document.title = DATOS.nombre + " · Minecraft Developer";
+$("status").textContent = DATOS.estado;
+$("hero-bio").textContent = DATOS.bio;
+$("year").textContent = new Date().getFullYear();
+$("stack").innerHTML = DATOS.tecnologias.map(t => `<span class="chip">${t}</span>`).join("");
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function renderProyectos(filtro) {
+  const lista = DATOS.proyectos.filter(p => filtro === "Todos" || p.tipo === filtro);
+  $("projects").innerHTML = lista.map(p => `
+    <article class="project">
+      <div class="thumb">${thumb(p)}</div>
+      <div class="body">
+        <span class="type">${esc(p.tipo)}</span>
+        <h3>${esc(p.nombre)}</h3>
+        <p>${esc(p.descripcion)}</p>
+        <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+        <div class="meta">
+          <span>${p.descargas ? esc(p.descargas) + " descargas" : ""}</span>
+          <div class="links">
+            ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">Código ↗</a>` : ""}
+            ${p.descarga ? `<a href="${esc(p.descarga)}" target="_blank" rel="noopener">Ver ↗</a>` : ""}
+          </div>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+const tipos = ["Todos", ...new Set(DATOS.proyectos.map(p => p.tipo))];
+$("filters").innerHTML = tipos.map((t, i) => `<button class="filter${i === 0 ? " active" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+$("filters").addEventListener("click", e => {
+  if (!e.target.dataset.t) return;
+  document.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b === e.target));
+  renderProyectos(e.target.dataset.t);
+});
+renderProyectos("Todos");
+
+const c = DATOS.contacto;
+const botones = [];
+if (c.discord) botones.push(`<span class="btn primary" title="Discord">Discord: ${esc(c.discord)}</span>`);
+if (c.email) botones.push(`<a class="btn ghost" href="mailto:${esc(c.email)}">Email</a>`);
+if (c.github) botones.push(`<a class="btn ghost" href="${esc(c.github)}" target="_blank" rel="noopener">GitHub</a>`);
+if (c.twitter) botones.push(`<a class="btn ghost" href="${esc(c.twitter)}" target="_blank" rel="noopener">Twitter / X</a>`);
+$("contacts").innerHTML = botones.join("");
+</script>
+</body>
+</html>
